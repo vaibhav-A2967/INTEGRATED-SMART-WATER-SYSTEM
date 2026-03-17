@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Water Intelligence Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      color: #38bdf8;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      width: 250px;
+    }
+    .safe { color: #22c55e; }
+    .warning { color: #eab308; }
+    .danger { color: #ef4444; }
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🌊 Water Intelligence System</h1>
+
+<!-- Dashboard Cards -->
+<div class="card">
+  <h3>Eri Water Level</h3>
+  <p id="eriLevel">75%</p>
+  <p class="safe" id="eriStatus">Normal</p>
+</div>
+
+<div class="card">
+  <h3>Flood Level</h3>
+  <p id="floodLevel">20%</p>
+  <p class="safe" id="floodStatus">Safe</p>
+</div>
+
+<div class="card">
+  <h3>Alerts</h3>
+  <p id="alertBox">No alerts</p>
+</div>
+
+<br>
+
+<button onclick="simulateRain()">🌧️ Simulate Heavy Rain</button>
+<button onclick="simulateExtraction()">🚰 Simulate Illegal Extraction</button>
+
+<script>
+
+let eriLevel = 75;
+let floodLevel = 20;
+
+function updateUI() {
+  document.getElementById("eriLevel").innerText = eriLevel + "%";
+  document.getElementById("floodLevel").innerText = floodLevel + "%";
+
+  // Eri status
+  if (eriLevel < 40) {
+    document.getElementById("eriStatus").innerText = "⚠️ Low Water";
+    document.getElementById("eriStatus").className = "warning";
+  } else {
+    document.getElementById("eriStatus").innerText = "Normal";
+    document.getElementById("eriStatus").className = "safe";
+  }
+
+  // Flood status
+  if (floodLevel > 70) {
+    document.getElementById("floodStatus").innerText = "🚨 Flood Risk";
+    document.getElementById("floodStatus").className = "danger";
+    document.getElementById("alertBox").innerText = "Flood Alert! Avoid low areas.";
+  } else {
+    document.getElementById("floodStatus").innerText = "Safe";
+    document.getElementById("floodStatus").className = "safe";
+  }
+}
+
+function simulateRain() {
+  floodLevel += 30;
+  eriLevel += 10;
+  updateUI();
+}
+
+function simulateExtraction() {
+  eriLevel -= 30;
+  document.getElementById("alertBox").innerText = "⚠️ Possible Illegal Extraction!";
+  updateUI();
+}
+
+// Initial load
+updateUI();
+
+</script>
+
+</body>
+</html>
